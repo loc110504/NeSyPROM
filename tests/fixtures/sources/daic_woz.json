@@ -1,0 +1,14 @@
+{
+  "id": "daic_woz",
+  "description": "DAIC-WOZ semi-structured clinical interviews (virtual interviewer 'Ellie'). Evidence = participant turns; the preceding interviewer utterance is shown as reading context only (never quotable).",
+  "source_kind": "clinical_interview",
+  "segment_unit": "turn",
+  "evidence_speakers": [
+    "Participant"
+  ],
+  "question_context": true,
+  "time_info": "none",
+  "temporal_enforcement": "scored",
+  "chunk_tokens": 9000,
+  "rating_guidance": "The label is the participant's own PHQ-8 self-report about the last 2 weeks. Estimate the answer the participant would most likely give, from what they say in the interview. Interviews are not a questionnaire: many symptoms are only touched on indirectly. Count a symptom whatever its cause (work, illness, a move); one isolated bad day is weak evidence. When the person says how often, convert it to days out of the last 14 before choosing an option (for example 'three nights a week' is about 6 days, 'every other day' about 7). Coping or minimising words such as 'it's no big deal' do not lower a stated frequency. A state described as continuous over the whole period (for example 'all the time lately', 'for weeks now') counts as nearly every day unless the person mentions exceptions."
+}

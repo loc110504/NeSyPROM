@@ -1,0 +1,100 @@
+DATA
+====
+
+This repository contains code only. It does not contain any DAIC-WOZ or E-DAIC
+transcripts, labels, traces or results, and it never will.
+
+The corpora are distributed by the USC Institute for Creative Technologies (ICT)
+under a data-use agreement. They are available to academic and non-profit
+researchers only, on request, with an academic e-mail address. Request access
+and accept the agreement yourself:
+
+  Main page:             https://dcapswoz.ict.usc.edu/
+  DAIC-WOZ request form: https://dcapswoz.ict.usc.edu/daic-woz-database-download/
+  E-DAIC request form:   https://dcapswoz.ict.usc.edu/extended-daic-database-download/
+
+Rules that follow from the agreement (the code enforces the second one):
+  - Do not redistribute transcripts, labels, traces or any text derived from them
+    (traces contain verbatim participant quotes; so does the LLM reply cache).
+  - Do not send transcripts to hosted LLM APIs. Use a local model server only.
+    The code refuses a non-local provider or base URL for these datasets.
+
+
+EXPECTED LOCAL LAYOUT
+---------------------
+
+Put the files under data/ in the repository root. The run configs in configs/runs/
+use these relative paths (keys dataset.transcripts_dir and dataset.labels for
+DAIC-WOZ; dataset.root, dataset.split_csvs and dataset.detailed_labels_csv for
+E-DAIC); edit them there if your files live elsewhere. The data/ subfolders are
+git-ignored.
+
+  data/
+    daic_woz/
+      transcripts/
+        <id>_TRANSCRIPT.csv       one file per participant (e.g. 300_TRANSCRIPT.csv)
+      labels/
+        train_split_Depression_AVEC2017.csv
+        dev_split_Depression_AVEC2017.csv
+        full_test_split.csv
+    e_daic/
+      <id>_P/
+        <id>_Transcript.csv       one folder per participant (e.g. 600_P/600_Transcript.csv)
+      labels/
+        train_split.csv
+        dev_split.csv
+        test_split.csv
+        Detailed_PHQ8_Labels.csv
+
+
+FILES USED, DAIC-WOZ
+--------------------
+
+transcripts/<id>_TRANSCRIPT.csv
+  Tab-separated, header columns: start_time, stop_time, speaker, value.
+  Rows with speaker "Participant" are the participant's words; every other speaker
+  is the interviewer. Consecutive rows of one speaker are merged into one turn.
+  Evidence is quoted from participant turns only; the preceding interviewer turn
+  is used only as context to resolve the referent of a short reply.
+
+labels/train_split_Depression_AVEC2017.csv   (107 participants)
+labels/dev_split_Depression_AVEC2017.csv     (35 participants)
+  Comma-separated, one row per participant. Columns read: Participant_ID, Gender,
+  the eight item scores PHQ8_NoInterest, PHQ8_Depressed, PHQ8_Sleep, PHQ8_Tired,
+  PHQ8_Appetite, PHQ8_Failure, PHQ8_Concentrating, PHQ8_Moving, and the total
+  (PHQ8_Score or PHQ_Score).
+  Only the TRAIN file's item scores are used (to fit the JPI model). The dev file
+  is read to list the dev participants; its labels are not used by the pipeline.
+
+labels/full_test_split.csv   (47 participants)
+  Participant_ID plus totals (PHQ_Score / PHQ_Binary); no item scores. It is read
+  only to list the test participants; its labels are not used to make predictions.
+  The file test_split_Depression_AVEC2017.csv (gender only) is not needed.
+
+
+FILES USED, E-DAIC (transfer evaluation)
+----------------------------------------
+
+<id>_P/<id>_Transcript.csv
+  Automatic-speech-recognition transcript (the file name is matched
+  case-insensitively). The loader needs a text column and start/end time columns;
+  the delimiter is detected. If a speaker column exists, only participant rows are
+  kept. Rows less than 1.5 s apart form one segment. There is no interviewer text.
+
+labels/train_split.csv, dev_split.csv, test_split.csv
+  Columns read: Participant_ID and PHQ_Score (required); Gender and PHQ_Binary
+  (optional); others are ignored. Used to list the participants of each split.
+
+labels/Detailed_PHQ8_Labels.csv
+  Item-level PHQ-8 answers. Column names are matched ignoring case, underscores
+  and punctuation (PHQ8_NoInterest equals PHQ_8NoInterest). The source config
+  points to it and the loader checks its columns; the item answers are not used
+  to make predictions.
+
+Overlap handling: E-DAIC sessions 300-492 are the same sessions as DAIC-WOZ.
+The loader drops them (and logs a warning) when the source config has
+exclude_overlap_with_daic set to true, as the shipped E-DAIC configs do, so that no
+participant appears in both corpora. The remaining sessions (600 and above, run by an
+automated interviewer) are read.
+If a file does not have the expected columns, the loader stops with an error
+that lists the header it found; it does not guess.

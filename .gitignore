@@ -1,0 +1,48 @@
+# Run outputs: never commit (they contain licensed interview text or are derived from it)
+results/
+models/
+predictions/
+logs/
+traces/
+traces.jsonl
+*.traces.jsonl
+*.calls.jsonl
+test_access.jsonl
+*.manifest.json
+
+# LLM reply caches
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Licensed data (see DATA.txt): keep only placeholders
+data/daic_woz/*
+!data/daic_woz/.gitkeep
+!data/daic_woz/README*
+data/e_daic/*
+!data/e_daic/.gitkeep
+!data/e_daic/README*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local environment, editors, OS
+.env
+*.env
+*.pid
+*.log
+.vscode/
+.idea/
+.DS_Store

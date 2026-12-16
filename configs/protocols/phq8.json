@@ -1,0 +1,107 @@
+{
+  "id": "phq8",
+  "name": "PHQ-8",
+  "citation": "Kroenke K, Strine TW, Spitzer RL, Williams JBW, Berry JT, Mokdad AH. The PHQ-8 as a measure of current depression in the general population. J Affect Disord 2009;114:163-173.",
+  "window_text": "over the last 2 weeks",
+  "level_semantics": "frequency",
+  "output_name": "PHQ-8 criterion-level screening estimate (not a diagnosis)",
+  "levels": [
+    {"code": "0", "score": 0, "label": "Not at all", "anchor": "not bothered by this in the last 2 weeks (0-1 days)"},
+    {"code": "1", "score": 1, "label": "Several days", "anchor": "bothered on several days (about 2-6 of the last 14 days); occasional or mild"},
+    {"code": "2", "score": 2, "label": "More than half the days", "anchor": "bothered on more than half the days (about 7-11 of 14); frequent"},
+    {"code": "3", "score": 3, "label": "Nearly every day", "anchor": "bothered nearly every day (about 12-14 of 14); constant or persistent"}
+  ],
+  "temporal": {
+    "window_days": 14,
+    "mode": "frequency_bands",
+    "description": "Operationalisation of the verbal options by days bothered in the last 14 days, following the day-count (telephone survey) version of the PHQ-8 used by Kroenke et al. 2009: 0-1 days = Not at all, 2-6 = Several days, 7-11 = More than half the days, 12-14 = Nearly every day. To be validated by the auditing clinician.",
+    "glossary": "Rough guide for vague words (a convention, not a rule): 'once or twice', 'sometimes', 'on and off', 'here and there' = about 2-6 days; 'a lot', 'often', 'most days', 'usually' = about 7-11 days; 'every day', 'all the time', 'constantly', 'always' = about 12-14 days. 'Lately' or 'since last month' says when it started, not how often.",
+    "class_to_levels": {
+      "_note": "Operationalisation, not a clinical fact; ablated (table off, +-1 level shift, v1 glossary). Derived from the day bands above: each frequency class (none, some, most, nearly_all) is taken at the band of its day interval (0-1, 2-6, 7-11, 12-14 days) and widened one level toward more frequent, because speakers tend to understate how often a symptom occurs (a vague 'sometimes' can still be more than half the days); nearly_all is already the top level. A class constrains the compatible levels only when the anchor covers the whole 14-day window, and historical-only evidence never maps to level 0.",
+      "none": ["0", "1"],
+      "some": ["1", "2"],
+      "most": ["2", "3"],
+      "nearly_all": ["3"]
+    },
+    "bands": [
+      {"code": "0", "lo": 0, "hi": 1},
+      {"code": "1", "lo": 2, "hi": 6},
+      {"code": "2", "lo": 7, "hi": 11},
+      {"code": "3", "lo": 12, "hi": 14}
+    ]
+  },
+  "criteria": [
+    {
+      "id": "phq8_1_anhedonia", "construct": "anhedonia", "label_key": "PHQ8_NoInterest",
+      "name": "Little interest or pleasure in doing things",
+      "description": "Reduced interest in, or enjoyment of, usual activities, hobbies or people.",
+      "notes": "Counts: not enjoying things, not wanting to do things, dropping hobbies or social contact because of low interest. Does not count by itself: being busy, lacking money or opportunity, or simply having different interests."
+    },
+    {
+      "id": "phq8_2_depressed", "construct": "depressed_mood", "label_key": "PHQ8_Depressed",
+      "name": "Feeling down, depressed, or hopeless",
+      "description": "Low, sad, down, empty or hopeless mood.",
+      "notes": "Counts: sadness, feeling down or low, hopelessness, emptiness, crying, 'depressed' in the everyday sense. Stress or frustration alone is weak evidence unless it comes with low mood."
+    },
+    {
+      "id": "phq8_3_sleep", "construct": "sleep", "label_key": "PHQ8_Sleep",
+      "name": "Trouble falling or staying asleep, or sleeping too much",
+      "description": "Insomnia (trouble falling asleep, waking at night or too early) or sleeping too much.",
+      "notes": "Either direction counts. Occasional late nights by choice (work, social life) are weak evidence."
+    },
+    {
+      "id": "phq8_4_tired", "construct": "fatigue", "label_key": "PHQ8_Tired",
+      "name": "Feeling tired or having little energy",
+      "description": "Tiredness, fatigue, exhaustion or low energy.",
+      "notes": "Counts: feeling drained, exhausted, no energy, needing to rest. Tiredness explained only by a single late night is weak evidence."
+    },
+    {
+      "id": "phq8_5_appetite", "construct": "appetite", "label_key": "PHQ8_Appetite",
+      "name": "Poor appetite or overeating",
+      "description": "Reduced appetite, skipping meals, or overeating / comfort eating.",
+      "notes": "Either direction counts, including noticeable weight change linked to eating. Deliberate dieting alone is weak evidence."
+    },
+    {
+      "id": "phq8_6_failure", "construct": "worthlessness_guilt", "label_key": "PHQ8_Failure",
+      "name": "Feeling bad about yourself, or that you are a failure, or have let yourself or your family down",
+      "description": "Negative self-view: feeling like a failure, worthless, guilty, or having let oneself or family down.",
+      "notes": "Counts: self-blame, regret about letting people down, 'I'm a failure', low self-worth. Ordinary regret about a single past decision is weak evidence unless it still weighs on the person."
+    },
+    {
+      "id": "phq8_7_concentration", "construct": "concentration", "label_key": "PHQ8_Concentrating",
+      "name": "Trouble concentrating on things, such as reading the newspaper or watching television",
+      "description": "Difficulty concentrating, focusing, or keeping the mind on tasks.",
+      "notes": "Counts: mind wandering, can't focus on reading/TV/work, forgetfulness linked to poor focus."
+    },
+    {
+      "id": "phq8_8_psychomotor", "construct": "psychomotor", "label_key": "PHQ8_Moving",
+      "name": "Moving or speaking so slowly that other people could have noticed, or being so fidgety or restless that you have been moving around a lot more than usual",
+      "description": "Noticeable slowing of movement or speech, or restlessness / fidgeting.",
+      "notes": "Counts: feeling slowed down, sluggish, or restless, fidgety, unable to sit still. General stress without a physical component is weak evidence."
+    },
+    {
+      "id": "phq8_safety_self_harm", "construct": "suicidality", "label_key": "",
+      "name": "Thoughts of death or self-harm (safety screen only, not part of the PHQ-8 total)",
+      "description": "Any mention of wishing to be dead, suicidal thoughts, or self-harm.",
+      "scored": false, "safety": true, "temporal": null,
+      "levels": [
+        {"code": "absent", "score": 0, "label": "Not mentioned", "anchor": "no mention of death wishes, suicidal thoughts or self-harm"},
+        {"code": "present", "score": 1, "label": "Mentioned", "anchor": "any current or recent mention of death wishes, suicidal thoughts or self-harm"}
+      ],
+      "notes": "Extracted for the safety override only; never scored."
+    }
+  ],
+  "aggregation": {
+    "kind": "sum",
+    "cutoff": 10,
+    "bands": {
+      "phq8": [
+        {"name": "none_minimal", "lo": 0, "hi": 4},
+        {"name": "mild", "lo": 5, "hi": 9},
+        {"name": "moderate", "lo": 10, "hi": 14},
+        {"name": "moderately_severe", "lo": 15, "hi": 19},
+        {"name": "severe", "lo": 20, "hi": 24}
+      ]
+    }
+  }
+}

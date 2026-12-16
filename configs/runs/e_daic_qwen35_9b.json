@@ -1,0 +1,45 @@
+{
+  "protocol": "phq8",
+  "source": "daic_woz_local_question",
+  "dataset": {
+    "name": "e_daic",
+    "root": "data/e_daic",
+    "split_csvs": {
+      "train": "data/e_daic/labels/train_split.csv",
+      "dev": "data/e_daic/labels/dev_split.csv",
+      "test": "data/e_daic/labels/test_split.csv"
+    },
+    "detailed_labels_csv": "data/e_daic/labels/Detailed_PHQ8_Labels.csv",
+    "exclude_overlap_with_daic": true,
+    "merge_gap_s": 1.5,
+    "layout_note": "Only E-DAIC sessions 600 and above are loaded; sessions 300-492 are DAIC-WOZ interviews and are excluded."
+  },
+  "llm": {
+    "provider": "local_openai",
+    "model": "Qwen/Qwen3.5-9B",
+    "base_url": "http://localhost:8000/v1",
+    "stream": true,
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "max_concurrency": 8,
+    "max_retries": 5,
+    "cache": "results/cache/qwen35_9b.sqlite"
+  },
+  "pipeline": {
+    "routing_mode": "direct",
+    "plausible": "conformal",
+    "recheck": true,
+    "per_criterion": 4,
+    "max_per_criterion": 6,
+    "criteria_per_call": 0,
+    "k_mem": 3,
+    "use_logprobs": true,
+    "seed": 0,
+    "identifiability_mode": "v3"
+  },
+  "workers": 8,
+  "_note": "NeSyPROM reader run on E-DAIC with Qwen3.5-9B served locally through an OpenAI-compatible endpoint; evidence context policy local_question."
+}

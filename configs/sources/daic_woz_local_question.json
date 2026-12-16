@@ -1,0 +1,15 @@
+{
+  "id": "daic_woz_local_question",
+  "description": "DAIC-WOZ with question-conditioned evidence attribution: the evidence extractor sees each participant turn with the preceding interviewer turn as referent-only context (never quoted, never evidence); every later prompt sees participant words only, plus a code-written gloss on a short reply that was resolved through its question.",
+  "source_kind": "clinical_interview",
+  "segment_unit": "turn",
+  "evidence_speakers": [
+    "Participant"
+  ],
+  "question_context": false,
+  "context_policy": "local_question",
+  "time_info": "none",
+  "temporal_enforcement": "scored",
+  "chunk_tokens": 9000,
+  "rating_guidance": "The label is the participant's own PHQ-8 self-report about the last 2 weeks. Estimate the answer the participant would most likely give, from what they say in the interview. The interviewer's questions are not shown; a reply that is marked as an answer to a question about a symptom counts as the participant's own statement about that symptom. Count a symptom whatever its cause (work, illness, a move); one isolated bad day is weak evidence. When the person says how often, convert it to days out of the last 14 before choosing an option (for example 'three nights a week' is about 6 days, 'every other day' about 7). Coping or minimising words such as 'it's no big deal' do not lower a stated frequency. A state described as continuous over the whole period (for example 'all the time lately', 'for weeks now') counts as nearly every day unless the person mentions exceptions."
+}
